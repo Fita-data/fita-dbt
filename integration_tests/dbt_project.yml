@@ -1,0 +1,18 @@
+name: fita_dbt_integration_tests
+version: 0.1.0
+config-version: 2
+profile: fita_dbt_integration_tests
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+
+vars:
+  fita_schema: main
+
+seeds:
+  fita_dbt_integration_tests:
+    customers_crossref:
+      +column_types:
+        valid_from: date
+        valid_to: date

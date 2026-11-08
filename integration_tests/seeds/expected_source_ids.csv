@@ -1,0 +1,10 @@
+lookup_id,master_id,source,source_id
+M001,M001,billing,B-001
+M001,M001,crm,C-100
+M002,M002,billing,B-002
+M002,M002,crm,C-200
+M009,M002,billing,B-002
+M009,M002,crm,C-200
+M003,M003,billing,B-003
+M003,M003,erp,E-500
+M404,,,

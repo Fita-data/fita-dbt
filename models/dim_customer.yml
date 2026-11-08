@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: dim_customer
+    description: Active customer golden records ready for BI.
+    columns:
+      - name: master_id
+        data_tests:
+          - unique
+          - not_null
+      - name: public_id
+        data_tests:
+          - unique
+          - not_null

@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: fita
+    description: Golden records, crossref and redirects exported by Fita.
+    schema: "{{ var('fita_schema') }}"
+    tables:
+      - name: customers_master
+        description: One row per active customer golden record.
+      - name: customers_crossref
+        description: Source system and source id to customer golden record, with validity dates.
+      - name: master_redirect
+        description: Retired golden record ids and the id that replaces them.

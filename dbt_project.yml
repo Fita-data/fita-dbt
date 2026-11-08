@@ -1,0 +1,14 @@
+name: fita_dbt
+version: 0.1.0
+config-version: 2
+require-dbt-version: [">=1.8.0", "<2.0.0"]
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+
+vars:
+  fita_schema: fita_export
+
+models:
+  fita_dbt:
+    +materialized: view

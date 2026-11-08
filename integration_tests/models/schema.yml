@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: check_fita_master_id
+    description: fita_master_id applied to every row of expected_master_ids.
+    columns:
+      - name: master_id
+        description: Never a retired id, always one in dim_customer.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customer')
+                field: master_id
+
+  - name: check_fita_source_ids
+    description: fita_source_ids applied to every lookup id in expected_source_ids.
+    columns:
+      - name: master_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customer')
+                field: master_id

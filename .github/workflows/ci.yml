@@ -1,0 +1,45 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  integration-tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: integration_tests
+    env:
+      DBT_PROFILES_DIR: ${{ github.workspace }}/integration_tests
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dbt
+        run: pip install -r ../requirements.txt
+
+      - name: Write DuckDB profile
+        run: |
+          cat > profiles.yml <<'PROFILE'
+          fita_dbt_integration_tests:
+            target: duckdb
+            outputs:
+              duckdb:
+                type: duckdb
+                path: fita_dbt_integration_tests.duckdb
+                threads: 4
+          PROFILE
+
+      - name: Install package
+        run: dbt deps
+
+      - name: Load seeds
+        run: dbt seed
+
+      - name: Build and test
+        run: dbt build

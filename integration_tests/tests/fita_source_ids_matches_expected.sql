@@ -1,4 +1,4 @@
--- Covers an active id, a retired id that redirects and an unknown id.
+-- Covers ids in use, a retired id that redirects and an unknown id.
 with actual as (
 
     select lookup_id, master_id, source, source_id

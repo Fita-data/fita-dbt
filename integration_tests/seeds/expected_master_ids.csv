@@ -1,9 +1,8 @@
 source,source_id,expected_master_id
-billing,B-001,M001
-crm,C-100,M001
-billing,B-002,M002
-crm,C-200,M002
-billing,B-003,M003
-erp,E-500,M003
-billing,B-999,
-crm,B-001,
+billing,1000,cus_00001
+crm,CRM-003,cus_00001
+billing,1013,cus_00014
+crm,CRM-019,cus_00014
+crm,CRM-024,cus_00039
+billing,9999,
+erp,1000,

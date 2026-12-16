@@ -2,12 +2,15 @@ version: 2
 
 sources:
   - name: fita
-    description: Golden records, crossref and redirects exported by Fita.
+    description: >
+      The tables of `fita export --format dbt`. By default they are read from the
+      schema in var('fita_schema'); a DuckDB project can read the Parquet files
+      instead, with an override of this source (see the README).
     schema: "{{ var('fita_schema') }}"
     tables:
       - name: customers_master
-        description: One row per active customer golden record.
+        description: One row per customer golden record in use.
       - name: customers_crossref
-        description: Source system and source id to customer golden record, with validity dates.
+        description: Source and source id of each record, with its golden record and the dates it joined and left it.
       - name: master_redirect
-        description: Retired golden record ids and the id that replaces them.
+        description: Retired golden record ids and the id in use that replaces each one.

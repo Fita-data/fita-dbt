@@ -1,0 +1,9 @@
+version: 2
+
+# The package reads the fita source from the schema in var('fita_schema').
+# Here it reads the Parquet files fita exported, as a DuckDB project would.
+sources:
+  - name: fita
+    overrides: fita_dbt
+    meta:
+      external_location: "fita_export/{name}.parquet"

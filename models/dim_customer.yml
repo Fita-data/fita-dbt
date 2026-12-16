@@ -2,13 +2,16 @@ version: 2
 
 models:
   - name: dim_customer
-    description: Active customer golden records ready for BI.
+    description: >
+      One row per customer golden record in use, as fita exported it: master_id,
+      one column per attribute and derived part, member_count and updated_at.
     columns:
       - name: master_id
+        description: The golden record id, such as cus_00001. Stable between fita runs.
         data_tests:
           - unique
           - not_null
-      - name: public_id
+      - name: member_count
+        description: How many source records the golden record has.
         data_tests:
-          - unique
           - not_null

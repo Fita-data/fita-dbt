@@ -22,13 +22,19 @@ Keep them short and plain, written like a person explaining the change to a coll
 
 ## Checks
 
-Run these before pushing a branch. CI runs the same.
+Run these before pushing a branch, from `integration_tests/`. CI runs the same.
 
 ```sh
+pip install -r ../requirements.txt
 dbt deps
-dbt build --target duckdb
-sqlfluff lint models macros
+dbt build
 ```
+
+The tests read a real fita export in `integration_tests/fita_export/`. When the export of fita changes, write it again with `./make_fixture.sh path/to/fita` and check the expected seeds; [integration_tests/README.md](integration_tests/README.md) explains it.
+
+## Country packs
+
+Rules for a country's tax ids, company names, addresses and phones live in [fita-packs](https://github.com/Fita-data/fita-packs), which explains how to add a country. Open an issue there with the Country pack form first, so two people do not write the same pack.
 
 ## Pull requests
 

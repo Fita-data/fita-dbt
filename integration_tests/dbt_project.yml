@@ -7,12 +7,11 @@ model-paths: ["models"]
 seed-paths: ["seeds"]
 test-paths: ["tests"]
 
-vars:
-  fita_schema: main
 
 seeds:
   fita_dbt_integration_tests:
-    customers_crossref:
-      +column_types:
-        valid_from: date
-        valid_to: date
+    # Source ids are text, even when they look like numbers.
+    expected_master_ids:
+      +column_types: {source: varchar, source_id: varchar, expected_master_id: varchar}
+    expected_source_ids:
+      +column_types: {lookup_id: varchar, master_id: varchar, source: varchar, source_id: varchar}

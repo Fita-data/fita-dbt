@@ -1,6 +1,6 @@
 # fita-dbt
 
-[![CI](https://github.com/Fita-data/fita-dbt/actions/workflows/ci.yml/badge.svg)](https://github.com/Fita-data/fita-dbt/actions) [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE) [![Docs](https://img.shields.io/badge/docs-fita-243554)](https://fita-data.github.io/fita-docs/)
+[![CI](https://github.com/Fita-data/fita-dbt/actions/workflows/ci.yml/badge.svg)](https://github.com/Fita-data/fita-dbt/actions) [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE) [![Docs](https://img.shields.io/badge/docs-fita-243554)](https://docs.gathered.so/)
 
 A dbt package to use the golden records of [fita](https://github.com/Fita-data/fita) in your own models.
 
@@ -49,7 +49,7 @@ sources:
 fita export customers --format dbt --out fita_export --csv
 ```
 
-Load the three CSV files into a schema, such as `fita` (the [dbt guide](https://fita-data.github.io/fita-docs/en/guides/dbt/) has the SQL for PostgreSQL), and name it in `dbt_project.yml`:
+Load the three CSV files into a schema, such as `fita` (the [dbt guide](https://docs.gathered.so/en/guides/dbt/) has the SQL for PostgreSQL), and name it in `dbt_project.yml`:
 
 ```yaml
 vars:
